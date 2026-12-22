@@ -33,3 +33,9 @@ Run build.cmd with Visual Studio 2026 Community and the ViceHook SDK. Set VICEHO
 
 See LICENSE, LICENSE.port and LICENSES for licensing and attribution. The wallet derives from Fight Club and Kerosene. Native notifications and animation parameters adapt [VISE](https://github.com/letilav0/VISE). No game animation assets are bundled.
 
+## Image Dump
+
+<img width="810" height="467" alt="CapCut_32JGffZh93" src="https://github.com/user-attachments/assets/07d91cec-444d-4243-9c8f-deeb43b0f02a" />
+<img width="164" height="88" alt="CapCut_dys7nT2mFJ" src="https://github.com/user-attachments/assets/bdd0ba0e-f0cd-4f8a-8598-c1e5674cb014" />
+<img width="2560" height="1440" alt="vodka_IUgGWuX4nG" src="https://github.com/user-attachments/assets/264d62b5-8a89-4687-8990-eae3dee9205f" />
+<img width="810" height="466" alt="CapCut_NfRBJLQp8W" src="https://github.com/user-attachments/assets/83826778-1eeb-4390-a03c-ffaaaffcc719" />
