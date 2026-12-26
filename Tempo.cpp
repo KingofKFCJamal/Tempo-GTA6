@@ -232,7 +232,14 @@ void run(){
  }
 }
 BOOL WINAPI DllMain(HMODULE m,DWORD reason,LPVOID){
- if(reason==DLL_PROCESS_ATTACH){module=m;DisableThreadLibraryCalls(m);scriptRegister(m,run);}
+ if(reason==DLL_PROCESS_ATTACH){module=m;DisableThreadLibraryCalls(m);scriptRegister(m, [](){
+        // Some hosts start fibers before the native table is populated.
+        // Bound the delay for hosts without this particular timer hash.
+        for (int tries=0; tries<120 && !nativeExists(0x582C0998B0981713ull); ++tries)
+            scriptWait(0);
+        logLine("Tempo: runner preview entering run");
+        run();
+    });}
  if(reason==DLL_PROCESS_DETACH)scriptUnregister(m);
  return TRUE;
 }
