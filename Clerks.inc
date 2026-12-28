@@ -1,38 +1,81 @@
-  0x730BC1ACDBE180FDull,
-  0xDA82F898AF0D7473ull,
-  0x365BC2CCB8FAF1F3ull,
-  0xCC2CBFF93FF06366ull,
-  0x4DDB80509ECA7DE7ull,
-  0x2C03011A2E8361CAull,
-  0x411F60DF330793B9ull,
-  0x3630780135C9757Bull,
-  0x4915467C3777D901ull,
-  0xC3945D131277EC66ull,
-  0xE20B19E5DA026C07ull,
-  0xB699F6873437CD94ull,
-  0xBD85972276A829D0ull,
-  0xAE96CFAE5B896B61ull,
-  0x1822623CB24EA25Dull,
-  0xC466DF88A10A9A17ull,
-  0x1C05EF405FEA8E1Eull,
-  0x558D230196546703ull,
-  0x20475260A0FE9FC9ull,
-  0x8E717F7A58C010DDull,
-  0xF3BFD1424BB6885Dull,
-  0x6D3A69E9DF2C549Dull,
-  0xCBBE9E407F67D2CCull,
-  0x6E1532FDBD31239Dull,
-  0xBA1C7B4D6B384894ull,
-  0x0C6541E878FC52B6ull,
-  0xC55B5468D13FE2B0ull,
-  0xB15D1E8A56DEADC4ull,
-  0x002732C49A2B3B85ull,
-  0x89CE90F5A669ABBCull,
-  0xDF0E54B4C4DB2A5Cull,
-  0x0114A9D1B1D61380ull,
-  0xC3A38B1650588A41ull,
-  0xECD770D0DDD2BD57ull,
-  0xB7CDC72BA413E96Eull,
-  0x4E835491B13947AAull,
-  0xBBA8930AC1864120ull,
-  0xFFFEE4DEEF28B002ull,
+  0xB2DD6307u, // tw3_12_convenience_store_clerk_1
+  0x468F804Du, // tw3_14_gas_station_clerk_1
+  0xFE70FF4Bu, // tw4_14_gas_station_clerk_1
+  0x6FDA667Fu, // tw4_31_gas_station_clerk_1
+  0x23203601u, // ma_cfm_02_gas_clerk_1
+  0x78FD0CE4u, // nb_tpk_05_gas_station_clerk_1
+  0xDCFE7DB8u, // nm_06b_gas_station_clerk_1
+  0xB137262Au, // nm_06b_gas_station_clerk_2
+  0x5D31996Fu, // nm_08_convenience_store_clerk_1
+  0x4D61F9F8u, // nm_08_convenience_store_clerk_2
+  0xA1844541u, // nm_19_gas_station_clerk_1
+  0x725553CFu, // nm_24_convenience_store_clerk_1
+  0x26600BF5u, // nm_36_gas_station_clerk_1
+  0xBA2A1CC4u, // dn_11_people_mover_station_second_floor_convenience_store_clerk_1
+  0x5D4EBD5Bu, // dn_20_convenience_store_clerk_1
+  0xA2F7E3FDu, // dn_24_convenience_store_clerk_1
+  0x9BB3C171u, // dn_25_convenience_store_clerk_1
+  0x62A733EFu, // ds_27_convenience_clerk_1
+  0xA49A9727u, // fh_shl01_gas_station_clerk_1
+  0xF45AC235u, // fh_shl04_gas_station_clerk_1
+  0x5DE90A59u, // fh_shl05_gas_station_clerk_1
+  0x844A1C44u, // tw2_05_gas_station_clerk_1
+  0xC50F9667u, // tw2_06_convenience_store_clerk_1
+  0xC58D6389u, // tw2_06_convenience_store_deli_clerk_1
+  0xE6116FE3u, // tw2_10_convenience_store_clerk_1
+  0x3F482253u, // tw2_10_convenience_store_clerk_2
+  0xA397A13Du, // tw2_11_gas_station_clerk_1
+  0xD033536Fu, // tw2_12_convenience_store_clerk_1
+  0x15F97C15u, // tw2_gas_station_barista_1
+  0x3498F5B9u, // tw2_gas_station_clerk_1
+  0x9B14A052u, // ID_20_Convenience_Store_Clerk
+  0x961126F0u, // ID_23e_gas_station_clerk
+  0x52D2205Bu, // ID_25_gas_station_clerk
+  0x30758620u, // LO_INT1_01_gas_staff_1
+  0x3DFC212Du, // LO_INT1_01_gas_staff_2
+  0x8F7F442Au, // LO_INT1_01_gas_staff_3
+  0x4497B3D7u, // ek_gas_station_clerk_1
+  0x6F180F78u, // ek_ky_46_convenience_store_clerk_1
+  0xA91924DFu, // sn_17_convenience_store_clerk_1
+  0x7BB2A662u, // sn_20_convenience_store_clerk_1
+  0x3AE8404Fu, // lo_orc_01_convenience_store_clerk_1
+  0xBA3F3EFBu, // lo_orc_01_convenience_store_clerk_2
+  0x7C3C47E9u, // lo_spl_07_gas_station_clerk_1
+  0x8A11E394u, // lo_spl_07_gas_station_clerk_2
+  0x9C7524E0u, // lo_spl_08_gas_station_clerk_1
+  0x834CB1A6u, // ma_cnw_02_gas_station_clerk_1
+  0x4A71C6C2u, // ma_mar_04_gas_station_clerk_1
+  0x3CA2AB24u, // ma_mar_04_gas_station_clerk_2
+  0x7F6DDFF0u, // ma_mar_05_gas_station_clerk_1
+  0x237B7B28u, // ma_ssf_02_gas_station_clerk_1
+  0xF43E9CAFu, // ma_ssf_02_gas_station_clerk_2
+  0x7648A0D1u, // ma_ssf_02_gas_station_clerk_3
+  0xAD545C6Eu, // nb_lel_01_gas_station_clerk_1
+  0x61E43AA2u, // nb_lel_02e_convenience_clerk_1
+  0x34620EE7u, // nb_nrb_01_convenience_clerk_1
+  0x56F14BF4u, // nb_nrb_01_gas_station_clerk_1
+  0x4518A843u, // nb_nrb_01_gas_station_clerk_2
+  0xCCA4FB17u, // sb_28_convenience_store_clerk_1
+  0x6EDBFEFDu, // sb_31_gas_station_clerk_1
+  0xB50650D3u, // sb_33_convenience_store_clerk_1
+  0x7D2A611Cu, // sb_33_convenience_store_clerk_2
+  0x0E5DA16Fu, // sb_50_convenience_store_clerk_1
+  0xE08DA269u, // pgh_gas_station_clerk_1
+  0x283251CBu, // tw10_01_convenience_clerk_1
+  0x7D6F7CA6u, // sn_02_gas_station_clerk_1
+  0x4E16C9A0u, // sn_17_convenience_store_deli_clerk_1
+  0x12D64FAEu, // sn_28_gas_station_clerk_1
+  0xC358B0B8u, // sn_28_gas_station_clerk_2
+  0x90E37220u, // sn_35_gas_station_clerk_1
+  0x40A641CBu, // sn_44_gas_station_clerk_1
+  0x5902A0F1u, // ss_03_gas_station_clerk_1
+  0x503DFA49u, // ss_16_gas_station_clerk_1
+  0xF5E94923u, // ss_18_gas_station_clerk_1
+  0x9C168A39u, // ss_56_gas_station_clerk_1
+  0xAE4B164Fu, // ss_63_gas_station_clerk_1
+  0x19305FE7u, // tr_abi_18_gas_clerk_1
+  0xE6ED178Cu, // nb_02_gas_station_clerk
+  0x5C86B1ECu, // nb_25_gas_station_clerk_1
+  0xFDA5082Au, // tw7_08_convenience_store_clerk_1
+  0xF10955FAu, // tw7_17_convenience_store_clerk_1
+  0x3F68F4F9u, // tw7_19_gas_station_clerk_1

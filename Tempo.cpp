@@ -9,16 +9,42 @@ static HMODULE module;
 static bool live(Entity e){return e.valid()&&ENTITY::DOES_ENTITY_EXIST(e)&&!ENTITY::IS_ENTITY_DEAD(e);}
 #include <cstdarg>
 #include "Wallet.h"
+// The character hash of the persistent character a ped is, 0 for a ped without one.
+// The game keeps every shopkeeper as a persistent character named after its shop,
+// so this tells a gas station clerk from a barber where both wear one model.
+static Ped asked{};static uint32_t answer=0;
+static uint32_t identity(Ped c){
+ if(c==asked)return answer;
+ asked=c;answer=0;
+ if(!nativeExists(0xE14D40F7F7B2B95Dull))return 0;
+ answer=PERSCHAR::VI_GET_PERSCHAR_CHARACTER_HASH(c);
+ // The hash native is verified on the character, so also ask for the one this ped is.
+ if(answer||!nativeExists(0xC2AFEF69CD5E1C47ull))return answer;
+ Ped character=PERSCHAR::_GET_PERSCHAR_INDEX_FROM_PED_INDEX(c);
+ if(character.valid())answer=PERSCHAR::VI_GET_PERSCHAR_CHARACTER_HASH(character);
+ return answer;
+}
+static bool noted=false;
 static bool matches(Ped p,Ped c){
  if(c==p||!live(c)||!ENTITY::IS_ENTITY_A_PED(c))return false;
  auto a=ENTITY::GET_ENTITY_COORDS(p,0),v=ENTITY::GET_ENTITY_COORDS(c,0);
  float x=a.x-v.x,y=a.y-v.y,z=a.z-v.z;
  if(x*x+y*y+z*z>20.25f)return false;
- constexpr uint64_t models[]={
+ // Convenience stores and gas stations only: clerks by who they are, with the
+ // models named for those shops for a clerk the game spawns without a record.
+ auto model=vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull,c);
+ constexpr uint64_t models[]{
+#include "ClerkModels.inc"
+ };
+ for(auto id:models)if(id==model)return true;
+ constexpr uint32_t clerks[]{
 #include "Clerks.inc"
  };
- auto model=vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull,c);
- for(auto id:models)if(id==model)return true;
+ auto who=identity(c);
+ for(auto id:clerks)if(id==who){
+  if(!noted){noted=true;char line[48];sprintf_s(line,"Tempo: shopkeeper %08X",who);logLine(line);}
+  return true;
+ }
  return false;
 }
 static bool clerk(Ped p){
@@ -41,8 +67,10 @@ static bool save(Bag b){
 static void hud(Bag b,int seconds){
  RECT r{};GetClientRect(GetForegroundWindow(),&r);
  float u=r.right?float(r.bottom)/r.right:.5625f;
- // Reference layout in pixels at 1440p, anchored to the left safe margin.
- float x=.0125f+330.f*u/1440.f,y=.826f;
+ // Reference layout in pixels at 1440p, anchored to the left safe margin. The game's
+ // tray sets its tiles 168 apart, 252 units of its 4K layout (a 232-unit tile in a
+ // 20-unit gap), from 12.5 past the margin: Zombix, Adrenaline, then Tempo.
+ float x=.0125f+(12.5f+2.f*168.f)*u/1440.f,y=.826f;
  auto box=[&](float a,float b,float w,float h,unsigned color){
   drawRect(x+a*u/1440,y+b/1440,w*u/1440,h/1440,color);
  };
@@ -194,7 +222,7 @@ void run(){
 
    else if(save(b)){
     int64_t before=0,after=0;
-    if(wallet::apply(true,cash-25,&before,&after)==wallet::Result::Ok&&after==cash-25){
+    if(wallet::spend(p,cash-25,&before,&after)==wallet::Result::Ok&&after==cash-25){
      ++b.pills;
      if(save(b)){until=0;tempoNotice("+1 Tempo");}
      else message("Pill in memory only - save failed");
