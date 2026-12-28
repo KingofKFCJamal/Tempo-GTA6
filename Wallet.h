@@ -317,4 +317,32 @@ Result apply(bool absolute, int64_t v, int64_t* beforeOut, int64_t* afterOut) {
     return Result::Ok;
 }
 
+// A purchase through the game's own money setter: it changes the carried cash the way a
+// shop does, so the game redraws its cash counter at once. A raw stack write leaves the
+// counter on the old figure until the next real transaction. Falls back to the write.
+Result spend(Entity ped, int64_t target, int64_t* beforeOut, int64_t* afterOut) {
+    if (g_faulted) return Result::Faulted;
+    if (!check()) return Result::Unsupported;
+    int64_t now = 0;
+    if (target < 1 || !nativeExists(0x797B3E4A563769F1ull) || !balance(&now) || now != target + 25)
+        return apply(true, target, beforeOut, afterOut);
+    bool called = false;
+    __try {
+        PED::SET_PED_MONEY(ped, int(target));
+        called = true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        called = false;
+    }
+    int64_t after = -1;
+    if (called && balance(&after) && after == target) {
+        if (beforeOut) *beforeOut = now;
+        if (afterOut) *afterOut = after;
+        vlog("spend %lld: %lld -> %lld through the ped money setter", static_cast<long long>(target),
+             static_cast<long long>(now), static_cast<long long>(after));
+        return Result::Ok;
+    }
+    vlog("the ped money setter left %lld; writing the stack", static_cast<long long>(after));
+    return apply(true, target, beforeOut, afterOut);
+}
+
 }  // namespace wallet
