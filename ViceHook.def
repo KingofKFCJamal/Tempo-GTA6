@@ -9,6 +9,7 @@ spawnVehicle
 nativeInit
 nativePush64
 nativeCall
+nativeExists
 logLine
 keyboardHandlerRegister
 keyboardHandlerUnregister
